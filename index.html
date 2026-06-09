@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respira 5 | Meditação com IA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <a href="#inicio" class="logo">Respira<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="navMenu">
+      <a href="#sobre">Saiba mais</a>
+      <a href="#teste">Teste agora</a>
+      <a href="#numeros">Números</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <p class="tag">5 minutos • mindfulness • IA</p>
+        <h1>Tem 5 minutinhos para respirar?</h1>
+        <p>Um site de meditação rápida que usa Inteligência Artificial para sugerir uma prática personalizada de acordo com como você está se sentindo.</p>
+        <a class="btn" href="#teste">Iniciar teste</a>
+      </div>
+
+      <div class="hero-visual" aria-label="Ilustração de pessoa em momento de pausa">
+        <svg viewBox="0 0 420 420" role="img">
+          <rect x="45" y="40" width="330" height="330" rx="70" fill="#1f351f"/>
+          <path d="M155 275c40 18 92 8 112-28 27-49 5-112-45-128-52-17-105 25-96 81 5 28 24 48 55 58" fill="none" stroke="#d99a32" stroke-width="8" stroke-linecap="round"/>
+          <path d="M164 153c18-26 56-33 80-8 22 22 24 63 5 89-16 22-46 34-75 25" fill="none" stroke="#f8f5ed" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <circle cx="181" cy="172" r="5" fill="#f8f5ed"/>
+          <circle cx="232" cy="172" r="5" fill="#f8f5ed"/>
+          <path d="M190 218c15 12 39 12 54-2" fill="none" stroke="#f8f5ed" stroke-width="5" stroke-linecap="round"/>
+          <path d="M113 314c50 34 142 37 194-4" fill="none" stroke="#d99a32" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div>
+        <h2>Por que 5 minutos?</h2>
+        <p>Porque uma pausa curta de respiração consciente já pode ajudar a desacelerar os pensamentos, aliviar a tensão e trazer mais presença para o momento. É uma técnica simples, acessível e possível de encaixar no cotidiano.</p>
+      </div>
+      <div class="line-art">〰</div>
+    </section>
+
+    <section class="cards" aria-label="Categorias de meditação">
+      <article>
+        <div class="card-img work"></div>
+        <h3>5 minutos no trabalho</h3>
+        <p>Meditações para fazer no intervalo, presencial ou home office. Você merece uma pausa.</p>
+      </article>
+      <article>
+        <div class="card-img home"></div>
+        <h3>5 minutos em casa</h3>
+        <p>Práticas simples para fazer no quarto, sala ou qualquer cantinho confortável.</p>
+      </article>
+      <article>
+        <div class="card-img school"></div>
+        <h3>5 minutos nas escolas</h3>
+        <p>Mindfulness como aliado para foco, acolhimento e rotina de estudos mais leve.</p>
+      </article>
+      <article>
+        <div class="card-img content"></div>
+        <h3>5 minutos de conteúdo</h3>
+        <p>Sugestões de áudios e reflexões para se familiarizar com o autocuidado.</p>
+      </article>
+    </section>
+
+    <section class="test" id="teste">
+      <div id="startScreen" class="test-panel active-screen">
+        <p class="tag">Faça um teste agora</p>
+        <h2>Como está sua mente hoje?</h2>
+        <p class="test-intro">Responda algumas perguntas rápidas e a IA indicará uma meditação de 5 minutos para o seu momento.</p>
+        <button class="btn" id="beginTest">Iniciar teste</button>
+      </div>
+
+      <form id="aiForm" class="test-panel hidden-screen">
+        <p class="tag">Teste de bem-estar</p>
+        <h2>Responda com sinceridade</h2>
+
+        <label>
+          1. Como você está se sentindo agora?
+          <select name="mood" required>
+            <option value="">Selecione</option>
+            <option value="ansiedade">Ansiosa(o)</option>
+            <option value="estresse">Estressada(o)</option>
+            <option value="cansaco">Cansada(o)</option>
+            <option value="tristeza">Triste</option>
+            <option value="foco">Sem foco</option>
+            <option value="calma">Bem, só quero relaxar</option>
+          </select>
+        </label>
+
+        <label>
+          2. Onde você está agora?
+          <select name="place" required>
+            <option value="">Selecione</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="casa">Casa</option>
+            <option value="escola">Escola/faculdade</option>
+            <option value="rua">Fora de casa</option>
+          </select>
+        </label>
+
+        <label>
+          3. O que você mais precisa nesses 5 minutos?
+          <select name="need" required>
+            <option value="">Selecione</option>
+            <option value="respirar">Respirar melhor</option>
+            <option value="acalmar">Acalmar pensamentos</option>
+            <option value="energia">Recuperar energia</option>
+            <option value="foco">Voltar ao foco</option>
+            <option value="acolhimento">Acolhimento</option>
+          </select>
+        </label>
+
+        <button class="btn" type="submit">Gerar meditação com IA</button>
+      </form>
+
+      <div id="meditationScreen" class="test-panel meditation-screen hidden-screen">
+        <p class="tag">Sua meditação personalizada</p>
+        <h2 id="medTitle">Meditação de 5 minutos</h2>
+        <p id="iaText">Sua prática aparecerá aqui.</p>
+
+        <div class="breath-area">
+          <div class="breath-circle"></div>
+          <span id="breathLabel">Inspire</span>
+        </div>
+
+        <div class="timer">
+          <span id="time">05:00</span>
+          <button id="startBtn" type="button">Começar</button>
+          <button id="resetBtn" type="button">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="numbers" id="numeros">
+      <h2>5 minutos em outros números:</h2>
+      <div class="numbers-box">
+        <div><strong>1.286</strong><span>dias de meditação somados</span></div>
+        <div><strong>352</strong><span>clientes atendidos</span></div>
+        <div><strong>147</strong><span>instituições parceiras</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Melhorar a vida das pessoas através da meditação. Nem que seja por 5 minutinhos.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
